@@ -181,8 +181,18 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             inset: 0;
             width: 100%;
             height: 100%;
-            opacity: 0.58;
+            opacity: 0.45;
             animation: waveBreath 14s ease-in-out infinite alternate;
+        }
+
+        /* Unified Wave + Rolling Glass Spheres Canvas */
+        .bg-spheres-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
         }
 
         @keyframes liquidMorphA {
@@ -299,17 +309,14 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 244, 255, 0.52) 100%);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            background: #ffffff;
             padding: 6px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid #e6e8fe;
             box-shadow:
-                inset 0 2px 4px rgba(255, 255, 255, 0.75),
-                inset 0 -2px 5px rgba(59, 60, 166, 0.08),
-                0 12px 28px rgba(59, 60, 166, 0.12),
-                0 3px 0 rgba(207, 209, 250, 0.78);
+                inset 0 1px 0 #ffffff,
+                0 10px 24px rgba(59, 60, 166, 0.10),
+                0 3px 0 #d5d8fd;
         }
 
         .lang-btn {
@@ -356,19 +363,17 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             gap: 8px;
             margin-top: 20px;
             padding: 8px 18px;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(243, 243, 255, 0.54) 100%);
-            backdrop-filter: blur(20px) saturate(175%);
-            -webkit-backdrop-filter: blur(20px) saturate(175%);
+            background: #ffffff;
             color: var(--brand-deep);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-bottom: 3px solid rgba(202, 205, 251, 0.85);
+            border: 1px solid #e6e8fe;
+            border-bottom: 3px solid #d5d8fd;
             border-radius: 999px;
             font-size: 0.88rem;
             font-weight: 600;
             max-width: 100%;
             box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-                0 10px 24px rgba(59, 60, 166, 0.10);
+                inset 0 1px 0 #ffffff,
+                0 8px 20px rgba(59, 60, 166, 0.09);
         }
 
         .hospital-pill i {
@@ -377,7 +382,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             flex-shrink: 0;
         }
 
-        /* Right Column: Balanced Liquid Glass 3D Register Card */
+        /* Right Column: Crisp Pure-White 3D Register Card */
         .login-card-wrap {
             perspective: 1200px;
             width: 100%;
@@ -389,18 +394,15 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             --my: 20%;
             position: relative;
             width: 100%;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.70) 0%, rgba(247, 248, 255, 0.56) 52%, rgba(255, 255, 255, 0.66) 100%);
-            backdrop-filter: blur(28px) saturate(185%);
-            -webkit-backdrop-filter: blur(28px) saturate(185%);
-            border: 1.5px solid rgba(255, 255, 255, 0.84);
-            border-bottom: 4.5px solid rgba(199, 202, 252, 0.85);
+            background: #ffffff;
+            border: 1.5px solid #ebedff;
+            border-bottom: 4.5px solid #d5d8fd;
             border-radius: 26px;
             box-shadow:
-                inset 0 2px 2px rgba(255, 255, 255, 0.96),
-                inset 1px 0 1px rgba(255, 255, 255, 0.75),
-                inset 0 -4px 12px rgba(105, 108, 255, 0.07),
-                0 14px 28px -6px rgba(59, 60, 166, 0.12),
-                0 32px 68px -12px rgba(59, 60, 166, 0.20);
+                inset 0 2px 0 #ffffff,
+                inset 0 -3px 8px rgba(105, 108, 255, 0.04),
+                0 14px 28px -6px rgba(59, 60, 166, 0.11),
+                0 32px 68px -12px rgba(59, 60, 166, 0.18);
             padding: 32px 34px 26px 34px;
             overflow: hidden;
             transform-style: preserve-3d;
@@ -412,7 +414,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: linear-gradient(130deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(255, 255, 255, 0) 58%, rgba(165, 168, 255, 0.14) 100%);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 45%);
             pointer-events: none;
             z-index: 0;
         }
@@ -422,7 +424,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55) 0%, rgba(165, 168, 255, 0.10) 42%, rgba(255, 255, 255, 0) 72%);
+            background: radial-gradient(360px circle at var(--mx) var(--my), rgba(105, 108, 255, 0.045) 0%, rgba(255, 255, 255, 0) 70%);
             opacity: 0;
             pointer-events: none;
             z-index: 0;
@@ -431,6 +433,14 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
 
         .login-card:hover::after {
             opacity: 1;
+        }
+
+        .login-card:hover {
+            box-shadow:
+                inset 0 2px 0 #ffffff,
+                inset 0 -3px 8px rgba(105, 108, 255, 0.05),
+                0 20px 36px -6px rgba(59, 60, 166, 0.14),
+                0 38px 78px -12px rgba(59, 60, 166, 0.22);
         }
 
         .login-card > * {
@@ -721,13 +731,6 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             user-select: none;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .bg-orb, .bg-wave-svg, .clock-panel, .login-card-wrap, .btn-login-primary::after {
-                animation: none !important;
-            }
-            .cursor-liquid-glow { display: none !important; }
-        }
-
         @media (max-width: 940px) {
             body {
                 align-items: flex-start;
@@ -772,6 +775,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             <path d="M-80,260 C210,120 430,360 760,210 C1050,80 1260,180 1520,60 L1520,0 L-80,0 Z" fill="url(#waveGrad1)" />
             <path d="M-100,640 C180,520 460,790 830,680 C1140,590 1320,730 1540,610 L1540,940 L-100,940 Z" fill="url(#waveGrad2)" />
         </svg>
+        <canvas class="bg-spheres-canvas" id="bgSpheresCanvas"></canvas>
     </div>
     <div class="cursor-liquid-glow" id="cursorLiquidGlow" aria-hidden="true"></div>
 
@@ -831,7 +835,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
                 </div>
                 <div>
                     <h1 class="card-title" id="txtTitle">สมัครสมาชิก</h1>
-                    <p class="card-subtitle" id="txtSubtitle">เข้าร่วมใช้งานระบบ eDHS Dashboard</p>
+                    <p class="card-subtitle" id="txtSubtitle">เข้าร่วมใช้งานระบบ eDHS</p>
                 </div>
             </div>
 
@@ -940,7 +944,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
                 th: {
                     pageTitle: 'สมัครสมาชิก - eDHS',
                     title: 'สมัครสมาชิก',
-                    subtitle: 'เข้าร่วมใช้งานระบบ eDHS Dashboard',
+                    subtitle: 'เข้าร่วมใช้งานระบบ eDHS',
                     lblFullname: 'ชื่อ-นามสกุล',
                     phFullname: 'กรอกชื่อ-นามสกุล',
                     lblUsername: 'ชื่อผู้ใช้ (USERNAME)',
@@ -973,7 +977,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
                 en: {
                     pageTitle: 'Register - eDHS',
                     title: 'Create Account',
-                    subtitle: 'Join the eDHS Dashboard system',
+                    subtitle: 'Join the eDHS system',
                     lblFullname: 'FULL NAME',
                     phFullname: 'Enter your full name',
                     lblUsername: 'USERNAME',
@@ -1080,10 +1084,9 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             }
 
             // Subtle 3D Card Tilt + Liquid Specular Reflection + Spring Cursor Glow
-            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
             var card3D = document.getElementById('card3D');
-            if (card3D && hasFinePointer && !reduceMotion) {
+            if (card3D && hasFinePointer) {
                 card3D.addEventListener('mousemove', function (e) {
                     var rect = card3D.getBoundingClientRect();
                     card3D.style.setProperty('--mx', (((e.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
@@ -1105,7 +1108,7 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
             }
 
             var cursorGlow = document.getElementById('cursorLiquidGlow');
-            if (cursorGlow && hasFinePointer && !reduceMotion) {
+            if (cursorGlow && hasFinePointer) {
                 var tx = window.innerWidth * 0.5, ty = window.innerHeight * 0.5;
                 var cx = tx, cy = ty, glowActive = false;
                 document.addEventListener('mousemove', function (e) {
@@ -1126,6 +1129,56 @@ $system_version = function_exists('get_system_version') ? get_system_version() :
                     cursorGlow.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
                     requestAnimationFrame(animateGlow);
                 })();
+            }
+
+            // 3-Layer Silky Minimal Waves with Translucent eDHS Purple Crest Borders (60fps)
+            var spCanvas = document.getElementById('bgSpheresCanvas');
+            if (spCanvas && spCanvas.getContext) {
+                var spCtx = spCanvas.getContext('2d');
+                var spW = 0, spH = 0, spDpr = Math.min(window.devicePixelRatio || 1, 2);
+                var waveTime = 0;
+
+                function resizeWaveCanvas() {
+                    spW = window.innerWidth;
+                    spH = window.innerHeight;
+                    spCanvas.width = Math.floor(spW * spDpr);
+                    spCanvas.height = Math.floor(spH * spDpr);
+                    spCtx.setTransform(spDpr, 0, 0, spDpr, 0, 0);
+                }
+                resizeWaveCanvas();
+                window.addEventListener('resize', resizeWaveCanvas);
+
+                var waveLayers = [
+                    { baseRatio: 0.81,  amp1: 20, freq1: 0.0034, speed1:  0.015, amp2: 9,  freq2: 0.0072, speed2:  0.010, phase: 0.6, topColor: 'rgba(139, 142, 255, 0.045)', botColor: 'rgba(139, 142, 255, 0.09)',  crestColor: 'rgba(105, 108, 255, 0.24)', crestWidth: 1.4 },
+                    { baseRatio: 0.852, amp1: 23, freq1: 0.0040, speed1: -0.020, amp2: 10, freq2: 0.0082, speed2: -0.013, phase: 2.1, topColor: 'rgba(124, 127, 255, 0.07)',  botColor: 'rgba(105, 108, 255, 0.13)',  crestColor: 'rgba(105, 108, 255, 0.34)', crestWidth: 1.7 },
+                    { baseRatio: 0.895, amp1: 25, freq1: 0.0036, speed1:  0.024, amp2: 11, freq2: 0.0076, speed2:  0.015, phase: 0,   topColor: 'rgba(105, 108, 255, 0.095)', botColor: 'rgba(105, 108, 255, 0.165)', crestColor: 'rgba(105, 108, 255, 0.46)', crestWidth: 2.0 }
+                ];
+
+                function getWaveY(w, x, t) {
+                    return (spH * w.baseRatio)
+                        + Math.sin(x * w.freq1 + t * w.speed1 + w.phase) * w.amp1
+                        + Math.sin(x * w.freq2 + t * w.speed2 + w.phase + 1.4) * w.amp2;
+                }
+
+                function drawWaveLayer(w, t) {
+                    var grad = spCtx.createLinearGradient(0, spH * w.baseRatio - 35, 0, spH);
+                    grad.addColorStop(0, w.topColor); grad.addColorStop(1, w.botColor);
+                    spCtx.beginPath();
+                    spCtx.moveTo(0, spH);
+                    for (var x = 0; x <= spW + 16; x += 14) spCtx.lineTo(x, getWaveY(w, x, t));
+                    spCtx.lineTo(spW, spH); spCtx.closePath();
+                    spCtx.fillStyle = grad; spCtx.fill();
+                }
+
+                function tickWaveScene() {
+                    if (!document.hidden) {
+                        spCtx.clearRect(0, 0, spW, spH);
+                        waveTime += 1;
+                        for (var i = 0; i < waveLayers.length; i++) drawWaveLayer(waveLayers[i], waveTime);
+                    }
+                    requestAnimationFrame(tickWaveScene);
+                }
+                tickWaveScene();
             }
 
             applyLang(currentLang);
