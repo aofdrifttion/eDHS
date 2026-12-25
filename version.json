@@ -1,11 +1,14 @@
 {
-    "latest_version": "22.12.69",
-    "release_date": "2026-12-22",
-    "title": "อัปเดตระบบ v22.12.69: ปรับเงื่อนไขตรวจจับกลุ่ม CR-เกิดสิทธิทันที ให้จับเฉพาะรหัสสิทธิและคำสำคัญชื่อสิทธิที่ตั้งค่าไว้เท่านั้น (ตัดเกณฑ์แฝงอายุ 0-28 วัน ป้องกันดึงเด็กสิทธิ UC ใน CUP ผิดกลุ่ม)",
-    "patch_folder": "22.12.69",
+    "latest_version": "25.12.69",
+    "release_date": "2026-12-25",
+    "title": "อัปเดตระบบ v25.12.69: ปรับโฉมหน้าเข้าสู่ระบบ (Login), ยืนยันตัวตน 2FA และสมัครสมาชิก เป็นดีไซน์ 2 คอลัมน์ Liquid Glass 3 มิติ โทนม่วง eDHS พร้อมแก้บั๊ก Session ตอน Logout และอัปเดตแอนิเมชันสวัสดีปีใหม่",
+    "patch_folder": "25.12.69",
     "min_php_version": "7.0.0",
     "has_database_update": false,
     "changelog_summary": [
+        "[v25.12.69] ปรับโฉมหน้าเข้าสู่ระบบ (login.php), หน้ายืนยันตัวตน 2FA (login_2fa.php) และหน้าสมัครสมาชิก (register.php) เป็นดีไซน์ 2 คอลัมน์ Balanced Liquid Glass 3 มิติ โทนม่วง-อินดิโก้ eDHS (#696cff) พร้อมนาฬิกาดิจิทัล Real-time 3 มิติ, ปุ่มสลับภาษาไทย/อังกฤษ (ซิงค์ค่า localStorage ทั้ง 3 หน้า), ป้ายชื่อโรงพยาบาลอัตโนมัติ, แสงเงาสะท้อน Liquid Aurora + Cursor Glow 60fps, แจ้งเตือน SweetAlert2 2 ภาษา, ช่อง PIN 6 หลักรองรับวาง/Auto-submit และป้องกัน Role Injection ฝั่ง Server",
+        "[v25.12.69] แก้ไขปัญหา Warning: session_start(): Failed to read session data บน Windows ตอนออกจากระบบใน logout.php และ login.php โดยล้าง Cookie PHPSESSID และปิด Session อย่างสมบูรณ์ก่อน Redirect พร้อมแสดง Toast แจ้งเตือนออกจากระบบเรียบร้อย",
+        "[v25.12.69] ปรับปรุงแอนิเมชันสวัสดีปีใหม่ใน index.php (ช่วง 31 ธ.ค. - 9 ม.ค.) แก้บั๊กปี พ.ศ. วันที่ 31 ธ.ค. ให้แสดงเป็นปีใหม่ (+544) อ้างอิงเวลาประเทศไทย (Asia/Bangkok) แก้ไขคีย์ localStorage รายวันไม่ให้เพี้ยนจาก UTC และปรับโทน Toast เป็นสีม่วง-ทอง Liquid Glass",
         "[v22.12.69] ปรับเงื่อนไขการตรวจจับกลุ่ม CR-เกิดสิทธิทันที ใน includes/cr_migration_helper.php (detect_cr_types_for_visit_list) ให้ตัดเกณฑ์แฝงอายุเด็กแรกเกิด (age_days <= 28 วัน) และ pt_subtype ออก 100% คงไว้เฉพาะการตรวจสอบรหัสสิทธิ (pttypes) และคำสำคัญชื่อสิทธิ (pttypenames) ตามที่แต่ละโรงพยาบาลกำหนดในหน้าตั้งค่า ป้องกันไม่ให้เด็กอายุไม่เกิน 28 วันที่มีสิทธิ UC ใน CUP (1102050101.201 เช่น เด็กอายุไม่เกิน 12 ปีในเขต) หรือสิทธิ AE ถูกดึงโอนเข้า CR-เกิดสิทธิทันทีผิดกลุ่ม พร้อมอัปเดต Cache Fingerprint (v7) ให้รีเฟรชอัตโนมัติ (โดยไม่กระทบเดือนปิดงบที่ล็อก Snapshot แล้ว)",
         "[v17.12.69] เพิ่มระบบ Closed-Period Snapshot Lock (is_edhs_month_closed_snapshot_locked) ใน includes/cr_migration_helper.php และ includes/sss_migration_helper.php เมื่อเดือนใดเลยกำหนดปิดงบการเงิน (วันที่ 10 ของเดือนถัดไป), มีบันทึกทะเบียนคุมใน imr_tb_debtor_result และมี Snapshot ในตาราง breakdown แล้ว ระบบจะล็อกยึดยอดตาม Snapshot 100% ป้องกันไม่ให้การคีย์เพิ่มหรือแก้ไขรายการค่าใช้จ่ายย้อนหลังใน HOSxP มาโยกเคสข้ามผังบัญชี (เช่น .201 -> .216) จนยอดไม่ตรงกับใบส่งบัญชี (ส่วนเดือนปัจจุบันที่ยังไม่ปิดงบยังคงสแกน HOSxP สดได้ตามปกติ)",
         "[v09.12.69] ปิดการแสดงยอดเงินชดเชยและส่วนต่าง (0.00) สำหรับผังเหมาจ่ายรายหัว 1102050101.201 (UC- OP ใน CUP) ให้ตรงกันทั้งหน้า เงินชดเชย.php (actionopdlistpp / actionopdlistonlypp) และหน้า ลูกหนี้รายตัว.php (actionopdlist / actionopdlistonly) ทั้งตารางสรุปด้านนอกและ Modal รายตัวด้านใน โดยไม่นำไปรวมยอดท้ายตาราง (คงการแสดงเงินชดเชยตามจริงสำหรับผัง 1102050101.209 P&P และเคส .201 ที่แยก CR ไปผัง 1102050101.216)",
@@ -60,6 +63,27 @@
         "[v12.11.69] ปรับปรุงระบบลบข้อมูล Statement (ลบลูกหนี้สิทธิstm.php) ให้ล้างเลขที่ใบเสร็จ วันที่ใบเสร็จ และคืนสถานะเป็นรอตัดหนี้ (WAIT) ในตารางลูกหนี้บริการเฉพาะ (imr_tb_debtor_cr_breakdown) อัตโนมัติ"
     ],
     "changes": [
+        {
+            "category": "feature",
+            "tag": "โฉมใหม่หน้า Login, ยืนยันตัวตน 2FA และสมัครสมาชิก สไตล์ Liquid Glass 3 มิติ + 2 ภาษา (TH/EN)",
+            "color": "primary",
+            "icon": "bx-palette",
+            "description": "ออกแบบหน้า login.php, login_2fa.php และ register.php ใหม่ทั้งหมดเป็นเลย์เอาต์ 2 คอลัมน์ Balanced Liquid Glass 3 มิติ โทนม่วง eDHS (#696cff) มีนาฬิกาดิจิทัล Real-time 3 มิติ, ปุ่มสลับภาษา TH/EN ซิงค์ร่วมกันทั้ง 3 หน้า, ป้ายชื่อโรงพยาบาลอัตโนมัติ, พื้นหลัง Liquid Aurora + Cursor Glow 60fps, แจ้งเตือน SweetAlert2, อัปเกรดช่อง PIN 6 หลัก (Paste / Auto-submit) และเพิ่ม Role Whitelist ป้องกันการแก้ไขสิทธิ์ฝั่ง Client"
+        },
+        {
+            "category": "fix",
+            "tag": "แก้ไข Error Session File Lock ตอนออกจากระบบ (logout.php / login.php)",
+            "color": "danger",
+            "icon": "bx-log-out-circle",
+            "description": "ปรับปรุง logout.php ให้ล้าง Session และลบ Cookie PHPSESSID อย่างสมบูรณ์ก่อน Redirect พร้อมเพิ่มระบบป้องกัน session_start() และแสดง Toast แจ้งเตือนออกจากระบบเรียบร้อยใน login.php"
+        },
+        {
+            "category": "improve",
+            "tag": "ปรับปรุงแอนิเมชันสวัสดีปีใหม่ใน index.php (แก้ปี พ.ศ. 31 ธ.ค. + โทนม่วง-ทอง Liquid Glass)",
+            "color": "success",
+            "icon": "bx-party",
+            "description": "แก้ไขการคำนวณปี พ.ศ. ในคืนวันที่ 31 ธ.ค. ให้แสดงเป็นปีใหม่ (+544) อ้างอิงเขตเวลา Asia/Bangkok แก้ไขคีย์ localStorage รายวันไม่ให้เพี้ยนจาก UTC และปรับโทน Toast สวัสดีปีใหม่ (31 ธ.ค. - 9 ม.ค.) เป็นสีม่วง-ทอง Liquid Glass"
+        },
         {
             "category": "fix",
             "tag": "ปรับเงื่อนไขกลุ่ม CR-เกิดสิทธิทันที ให้จับเฉพาะรหัสสิทธิ/ชื่อสิทธิที่ตั้งค่า (ตัดเกณฑ์แฝงอายุ 0-28 วัน)",
